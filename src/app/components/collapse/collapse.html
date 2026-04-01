@@ -1,0 +1,9 @@
+<div>
+  <button (click)="toggleCollapse()"> {{title()}} </button>
+  @if (show()) {
+  <p> {{text()}} </p>
+  }@else {
+  <p>Нажмите на кнопку выше!</p>
+  }
+
+</div>
