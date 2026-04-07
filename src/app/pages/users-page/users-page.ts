@@ -2,11 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { UserService } from '../../services/user-service';
 import { User } from '../../../types/Users';
 import { RouterLink } from '@angular/router';
-import { DatePipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, LowerCasePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-users-page',
-  imports: [RouterLink, UpperCasePipe, LowerCasePipe, DatePipe],
+  imports: [RouterLink, UpperCasePipe, LowerCasePipe, DatePipe, CurrencyPipe],
   templateUrl: './users-page.html',
   styleUrl: './users-page.css',
 })

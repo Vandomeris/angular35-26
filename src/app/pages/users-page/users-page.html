@@ -2,6 +2,8 @@
 
   <p>Сейчас у нас: {{DateTime() | date: 'dd.MM.yy'}} </p>
 
+  <p>У вас на счету: {{1760 | currency: "RUB" : 'symbol-narrow'}} </p>
+
   @for (user of users(); track user.id) {
 
   <a routerLink="/users/{{user.id}}">
