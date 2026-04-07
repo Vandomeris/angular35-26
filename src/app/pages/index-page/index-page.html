@@ -1,2 +1,14 @@
 <p>index-page works!</p>
 <app-collapse title="Как закрыть Щетько в туалете?" text="Нужно позвать Денчика и Артемчика" />
+
+
+<div>
+  <input type="text" [(ngModel)]="input">
+  <button (click)="addTodo()">Создать</button>
+</div>
+
+<Div>
+  @for (todo of todos(); track $index) {
+  <p>{{todo}}</p>
+  }
+</Div>

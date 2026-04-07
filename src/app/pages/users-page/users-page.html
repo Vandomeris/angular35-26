@@ -1,1 +1,15 @@
-<p>users-page works!</p>
+<div>
+
+  <p>Сейчас у нас: {{DateTime() | date: 'dd.MM.yy'}} </p>
+
+  @for (user of users(); track user.id) {
+
+  <a routerLink="/users/{{user.id}}">
+    <p> {{user.name | lowercase}} </p>
+    <p> {{user.email | uppercase}} </p>
+    <p> {{user.phone}} </p>
+  </a>
+
+  }
+
+</div>

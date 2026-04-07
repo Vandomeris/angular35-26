@@ -1,10 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Collapse } from '../../components/collapse/collapse';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-index-page',
-  imports: [Collapse],
+  imports: [Collapse, FormsModule],
   templateUrl: './index-page.html',
   styleUrl: './index-page.css',
 })
-export class IndexPage {}
+export class IndexPage {
+  input = signal('');
+  todos = signal<string[]>(['КУпить молоко']);
+
+  addTodo() {
+    this.todos.update((prev) => [...prev, this.input()]);
+    this.input.set('');
+  }
+}
