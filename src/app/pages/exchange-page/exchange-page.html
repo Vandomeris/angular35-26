@@ -1,1 +1,12 @@
-<p>exchange-page works!</p>
+<div class="max-w-125 mx-auto flex flex-col gap-y-10">
+  <input [(ngModel)]="InputFrom" type="number" placeholder="Введите сумму обмена">
+
+  <select [(ngModel)]="Valuta">
+    @for (item of Rates()?.eur | keyvalue; track $index) {
+    <option [value]="item.key">{{item.key}}</option>
+    }
+  </select>
+
+
+  <input readonly [value]="Result() | currency: `${Valuta().toUpperCase()}`: 'symbol-narrow'" type="text">
+</div>
