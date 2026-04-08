@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ExchangeService } from '../../services/exchange-service';
-import { ExchangeApi } from '../../../types/Exchange';
+import { ExchangeApi, ExchangeApiNew } from '../../../types/Exchange';
 import { CurrencyPipe, KeyValuePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -15,24 +15,35 @@ export class ExchangePage implements OnInit {
 
   InputFrom = signal<number | null>(null);
 
-  Valuta = signal('');
+  Valuta_From = signal('');
+  Valuta_To = signal('');
 
-  Rates = signal<ExchangeApi | null>(null);
+  Rates = signal<ExchangeApiNew | null>(null);
+
+  Exchange_Rate = computed(() => {
+    const valFrom = this.Valuta_From();
+    const valTo = this.Valuta_To();
+    const rates = this.Rates();
+    if (valFrom && valTo && rates) {
+      return rates[valFrom].rate / rates[valTo].rate;
+    }
+    return null;
+  });
 
   Result = computed(() => {
     const inputFrom = this.InputFrom();
-    const rates = this.Rates();
+    const rate = this.Exchange_Rate();
 
-    if (inputFrom && rates && this.Valuta()) {
-      return inputFrom * rates.eur[this.Valuta()];
+    if (inputFrom && rate) {
+      return inputFrom / rate;
     } else {
       return null;
     }
   });
 
   ngOnInit(): void {
-    this.exchangeService.getRates().subscribe((rates) => {
-      this.Rates.set(rates);
+    this.exchangeService.getRatesWithFullNames().subscribe((result) => {
+      this.Rates.set(result);
     });
   }
 }
